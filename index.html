@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BetBetBolun | Live Sportsbook & Casino</title>
+
+  <style>
+    :root {
+      --bg: #070a12;
+      --panel: #111827;
+      --panel-light: #172033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #facc15;
+      --green: #22c55e;
+      --red: #ef4444;
+      --blue: #38bdf8;
+      --purple: #a855f7;
+      --border: rgba(255, 255, 255, 0.12);
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(34, 197, 94, 0.16), transparent 28%),
+        radial-gradient(circle at 85% 8%, rgba(56, 189, 248, 0.16), transparent 30%),
+        radial-gradient(circle at 50% 60%, rgba(168, 85, 247, 0.10), transparent 35%),
+        var(--bg);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 16px 7vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(7, 10, 18, 0.78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-action {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #111827;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .hero {
+      min-height: 76vh;
+      padding: 64px 7vw 40px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #dbeafe;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.16);
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: clamp(44px, 6.4vw, 86px);
+      line-height: 0.95;
+      letter-spacing: -2.8px;
+    }
+
+    .hero-copy {
+      max-width: 660px;
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 19px;
+      line-height: 1.6;
+    }
+
+    .cta-row {
+      margin-top: 28px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      background: var(--gold);
+      color: #111827;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 14px 34px rgba(250, 204, 21, 0.24);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .hero-card {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.96), rgba(30, 41, 59, 0.9));
+      box-shadow: var(--shadow);
+    }
+
+    .feature-poster {
+      min-height: 330px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 23px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        linear-gradient(135deg, rgba(34, 197, 94, 0.84), rgba(14, 165, 233, 0.58)),
+        url("assets/poster-football-sea.webp");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .feature-poster::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.74));
+    }
+
+    .feature-poster > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      width: fit-content;
+      border-radius: 999px;
+      padding: 7px 11px;
+      background: rgba(0, 0, 0, 0.58);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+
+    .tag.gold {
+      background: var(--gold);
+      color: #111827;
+    }
+
+    .poster-title {
+      margin: 0 0 8px;
+      font-size: 34px;
+      line-height: 1;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.48);
+    }
+
+    .countdown {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.92);
+      font-weight: 900;
+    }
+
+    .meta-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .meta {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.055);
+      padding: 12px;
+    }
+
+    .meta small {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .meta strong {
+      font-size: 13px;
+      word-break: break-word;
+    }
+
+    main {
+      padding: 12px 7vw 70px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 22px;
+      align-items: end;
+      margin: 30px 0 18px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 31px;
+      letter-spacing: -0.6px;
+    }
+
+    .section-title p {
+      max-width: 660px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .events {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .event-card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: rgba(17, 24, 39, 0.84);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(250, 204, 21, 0.38);
+    }
+
+    .event-banner {
+      min-height: 152px;
+      padding: 14px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .event-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.72));
+    }
+
+    .event-banner > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .football-sg {
+      background-image: linear-gradient(135deg, rgba(34, 197, 94, 0.78), rgba(2, 6, 23, 0.2)), url("assets/banner-football-sg.webp");
+    }
+
+    .football-my {
+      background-image: linear-gradient(135deg, rgba(14, 165, 233, 0.75), rgba(2, 6, 23, 0.2)), url("assets/banner-football-my.webp");
+    }
+
+    .esports-id {
+      background-image: linear-gradient(135deg, rgba(168, 85, 247, 0.78), rgba(2, 6, 23, 0.2)), url("assets/banner-esports-id.webp");
+    }
+
+    .esports-ph {
+      background-image: linear-gradient(135deg, rgba(236, 72, 153, 0.72), rgba(2, 6, 23, 0.2)), url("assets/banner-esports-ph.webp");
+    }
+
+    .casino-th {
+      background-image: linear-gradient(135deg, rgba(239, 68, 68, 0.75), rgba(2, 6, 23, 0.2)), url("assets/banner-casino-th.webp");
+    }
+
+    .casino-vn {
+      background-image: linear-gradient(135deg, rgba(250, 204, 21, 0.68), rgba(2, 6, 23, 0.2)), url("assets/banner-casino-vn.webp");
+    }
+
+    .promo {
+      align-self: flex-end;
+      border-radius: 10px;
+      padding: 7px 10px;
+      background: var(--gold);
+      color: #111827;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .event-content {
+      padding: 16px;
+    }
+
+    .event-title {
+      margin: 0 0 12px;
+      font-size: 21px;
+      line-height: 1.15;
+    }
+
+    .asset-info {
+      display: grid;
+      gap: 8px;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+
+    .asset-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    .asset-line code {
+      color: var(--blue);
+      font-size: 12px;
+      word-break: break-word;
+      text-align: right;
+    }
+
+    .asset-type {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .asset-pill {
+      padding: 8px 7px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.052);
+      color: #dbeafe;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .odds-board {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .odd {
+      padding: 11px 8px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.055);
+      text-align: center;
+    }
+
+    .odd small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .odd strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--green);
+      font-size: 20px;
+    }
+
+    .responsible-note {
+      margin-top: 30px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    footer {
+      padding: 28px 7vw;
+      border-top: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.5);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 1050px) {
+      .hero,
+      .events {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-text {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links,
+      .nav-action {
+        display: none;
+      }
+
+      .hero,
+      .events,
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        display: block;
+      }
+
+      .section-title p {
+        margin-top: 8px;
+      }
+
+      .asset-type {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="nav">
+    <div class="brand">BetBet<span>Bolun</span></div>
+
+    <div class="nav-links">
+      <a href="#">Sportsbook</a>
+      <a href="#">Esports</a>
+      <a href="#">Live Casino</a>
+      <a href="#">VIP</a>
+    </div>
+
+    <a class="nav-action" href="#">Join Now</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-text">
+      <div class="eyebrow">
+        <span class="pulse"></span>
+        Live odds now open across Southeast Asia
+      </div>
+
+      <h1>Bet Live. Win Big.</h1>
+
+      <p class="hero-copy">
+        Welcome to BetBetBolun — the live sportsbook and casino platform for football,
+        esports finals, and premium live-dealer tables. Browse pre-match odds, regional
+        VIP promotions, and live event posters before the action starts.
+      </p>
+
+      <div class="cta-row">
+        <button class="btn">Enter Live Lobby</button>
+        <button class="btn secondary">View Today’s Events</button>
+      </div>
+    </div>
+
+    <aside class="hero-card">
+      <div class="feature-poster">
+        <div class="tag-row">
+          <span class="tag">LIVE STREAM POSTER FRAME · WEBP</span>
+          <span class="tag gold">SG / MY / TH VIP</span>
+        </div>
+
+        <div>
+          <h2 class="poster-title">SEA Champions Final</h2>
+          <div class="countdown">Kick-off in 14:53</div>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta">
+          <small>Event ID</small>
+          <strong>EVT-SEA-2026-071</strong>
+        </div>
+        <div class="meta">
+          <small>Market Code</small>
+          <strong>MKT-FT-1X2</strong>
+        </div>
+        <div class="meta">
+          <small>Region Overlay</small>
+          <strong>SG / MY / TH</strong>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <main>
+    <section class="section-title">
+      <div>
+        <h2>Today’s Hot Events</h2>
+      </div>
+      <p>
+        Each event below simulates pre-generated JPG/WebP assets used by the betting app,
+        VIP emails, and in-app notifications: event banners, odds boards, and poster frames.
+      </p>
+    </section>
+
+    <section class="events">
+      <article class="event-card">
+        <div class="event-banner football-sg">
+          <span class="tag">EVENT BANNER · JPG</span>
+          <span class="promo">SG VIP +18%</span>
+        </div>
+
+        <div class="event-content">
+          <h3 class="event-title">Singapore Lions vs Manila Stars</h3>
+
+          <div class="asset-info">
+            <div class="asset-line"><span>Event ID</span><code>EVT-FB-SG-1008</code></div>
+            <div class="asset-line"><span>Market Code</span><code>MKT-FT-1X2</code></div>
+            <div class="asset-line"><span>Region Overlay</span><code>SG VIP +18%</code></div>
+          </div>
+
+          <div class="asset-type">
+            <div class="asset-pill">BANNER JPG</div>
+            <div class="asset-pill">ODDS WEBP</div>
+            <div class="asset-pill">POSTER WEBP</div>
+          </div>
+
+          <div class="odds-board">
+            <div class="odd"><small>Home</small><strong>1.82</strong></div>
+            <div class="odd"><small>Draw</small><strong>3.40</strong></div>
+            <div class="odd"><small>Away</small><strong>4.10</strong></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="event-card">
+        <div class="event-banner football-my">
+          <span class="tag">EVENT BANNER · WEBP</span>
+          <span class="promo">MY RM50 Cashback</span>
+        </div>
+
+        <div class="event-content">
+          <h3 class="event-title">KL Tigers vs Hanoi United</h3>
+
+          <div class="asset-info">
+            <div class="asset-line"><span>Event ID</span><code>EVT-FB-MY-1009</code></div>
+            <div class="asset-line"><span>Market Code</span><code>MKT-FT-OU25</code></div>
+            <div class="asset-line"><span>Region Overlay</span><code>MY Cashback RM50</code></div>
+          </div>
+
+          <div class="asset-type">
+            <div class="asset-pill">BANNER WEBP</div>
+            <div class="asset-pill">ODDS JPG</div>
+            <div class="asset-pill">POSTER WEBP</div>
+          </div>
+
+          <div class="odds-board">
+            <div class="odd"><small>Over 2.5</small><strong>1.91</strong></div>
+            <div class="odd"><small>Under 2.5</small><strong>1.88</strong></div>
+            <div class="odd"><small>Boost</small><strong>2.20</strong></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="event-card">
+        <div class="event-banner esports-id">
+          <span class="tag">ESPORTS POSTER · WEBP</span>
+          <span class="promo">ID Free Spin</span>
+        </div>
+
+        <div class="event-content">
+          <h3 class="event-title">Jakarta Phoenix vs Bangkok Titans</h3>
+
+          <div class="asset-info">
+            <div class="asset-line"><span>Event ID</span><code>EVT-ES-ID-2044</code></div>
+            <div class="asset-line"><span>Market Code</span><code>MKT-ES-ML</code></div>
+            <div class="asset-line"><span>Region Overlay</span><code>ID Free Spin</code></div>
+          </div>
+
+          <div class="asset-type">
+            <div class="asset-pill">BANNER WEBP</div>
+            <div class="asset-pill">ODDS WEBP</div>
+            <div class="asset-pill">POSTER JPG</div>
+          </div>
+
+          <div class="odds-board">
+            <div class="odd"><small>Phoenix</small><strong>1.66</strong></div>
+            <div class="odd"><small>Map +2.5</small><strong>2.05</strong></div>
+            <div class="odd"><small>Titans</small><strong>2.25</strong></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="event-card">
+        <div class="event-banner esports-ph">
+          <span class="tag">ODDS BOARD · JPG</span>
+          <span class="promo">PH 2X Combo</span>
+        </div>
+
+        <div class="event-content">
+          <h3 class="event-title">Manila Wolves vs Saigon Kings</h3>
+
+          <div class="asset-info">
+            <div class="asset-line"><span>Event ID</span><code>EVT-ES-PH-2045</code></div>
+            <div class="asset-line"><span>Market Code</span><code>MKT-ES-HCAP</code></div>
+            <div class="asset-line"><span>Region Overlay</span><code>PH 2X Combo</code></div>
+          </div>
+
+          <div class="asset-type">
+            <div class="asset-pill">BANNER JPG</div>
+            <div class="asset-pill">ODDS JPG</div>
+            <div class="asset-pill">POSTER WEBP</div>
+          </div>
+
+          <div class="odds-board">
+            <div class="odd"><small>Wolves -1.5</small><strong>2.08</strong></div>
+            <div class="odd"><small>Kings +1.5</small><strong>1.74</strong></div>
+            <div class="odd"><small>Live Boost</small><strong>2.40</strong></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="event-card">
+        <div class="event-banner casino-th">
+          <span class="tag">LIVE DEALER POSTER · JPG</span>
+          <span class="promo">TH Cashback</span>
+        </div>
+
+        <div class="event-content">
+          <h3 class="event-title">VIP Lightning Baccarat Table</h3>
+
+          <div class="asset-info">
+            <div class="asset-line"><span>Event ID</span><code>EVT-LD-TH-3309</code></div>
+            <div class="asset-line"><span>Market Code</span><code>MKT-LD-BAC</code></div>
+            <div class="asset-line"><span>Region Overlay</span><code>TH Cashback</code></div>
+          </div>
+
+          <div class="asset-type">
+            <div class="asset-pill">BANNER JPG</div>
+            <div class="asset-pill">ODDS WEBP</div>
+            <div class="asset-pill">POSTER JPG</div>
+          </div>
+
+          <div class="odds-board">
+            <div class="odd"><small>Player</small><strong>2.00</strong></div>
+            <div class="odd"><small>Banker</small><strong>1.95</strong></div>
+            <div class="odd"><small>Tie</small><strong>8.00</strong></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="event-card">
+        <div class="event-banner casino-vn">
+          <span class="tag">LIVE CASINO BANNER · WEBP</span>
+          <span class="promo">VN Welcome Bonus</span>
+        </div>
+
+        <div class="event-content">
+          <h3 class="event-title">Roulette Royale Southeast Asia</h3>
+
+          <div class="asset-info">
+            <div class="asset-line"><span>Event ID</span><code>EVT-LD-VN-3310</code></div>
+            <div class="asset-line"><span>Market Code</span><code>MKT-LD-ROU</code></div>
+            <div class="asset-line"><span>Region Overlay</span><code>VN Welcome Bonus</code></div>
+          </div>
+
+          <div class="asset-type">
+            <div class="asset-pill">BANNER WEBP</div>
+            <div class="asset-pill">ODDS JPG</div>
+            <div class="asset-pill">POSTER WEBP</div>
+          </div>
+
+          <div class="odds-board">
+            <div class="odd"><small>Red</small><strong>1.98</strong></div>
+            <div class="odd"><small>Black</small><strong>1.98</strong></div>
+            <div class="odd"><small>Zero</small><strong>35.00</strong></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="responsible-note">
+      Demo notice: This is a static Cloudflare Pages proof-of-concept page for a technical presentation.
+      It does not process payments, accounts, wagers, or real betting transactions.
+    </div>
+  </main>
+
+  <footer>
+    BetBetBolun demo site · Static HTML / CSS · Designed for Cloudflare Pages asset delivery demonstration
+  </footer>
+</body>
+</html>
